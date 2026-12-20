@@ -1,24 +1,24 @@
-# 陈楚容（单人组）：An efficient audio watermarking scheme with scrambled medical images for secure medical internet of things systems (N050)
+# 陈楚容（学号：1820241073，单人提交）：An efficient audio watermarking scheme with scrambled medical images for secure medical internet of things systems (N050)
 
 ## 1. 小组与项目
 
 | 信息 | 本组填写 |
 | :--- | :--- |
-| 组号 / 组队形式 | 单人组（提交 PR 时若助教分配两位组号，将路径中 `XX` 替换为实际组号） |
+| 组号 / 组队形式 | 单人提交（姓名：**陈楚容**，学号：`1820241073`） |
 | 选题名称 | **N050**: *An efficient audio watermarking scheme with scrambled medical images for secure medical internet of things systems*（[Alshathri & Hemdan, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9838508/)） |
-| 成员 | **陈楚容**（独立完成：论文算法复现、攻击与加分项实验、前端接口接入、华为云部署与文档撰写） |
-| 方法 ID | `group_XX_audio_watermark`（与 `public/methods/group_XX_audio_watermark.json` 保持一致） |
+| 成员 | **陈楚容**（学号：`1820241073`，独立完成：论文算法复现、攻击与加分项实验、前端接口接入、华为云部署与文档撰写） |
+| 方法 ID | `chenchurong_n050_audio_watermark`（配置文件：`public/methods/group_XX_audio_watermark.json`） |
 | 本组仓库与提交分支 | Fork 自 [lym-lab/algorithm_research_frontend](https://github.com/lym-lab/algorithm_research_frontend)，分支 `group_XX_submission` |
 | 华为云部署地址 | `http://120.46.79.155:8000/health`（处理接口：`http://120.46.79.155:8000/process`，华为云华北-北京四 ECS 已上线） |
 
 本项目复现并改进了一种面向智慧医疗物联网（MIoT）安全传输的双医学图像音频后置水印方案（[Alshathri & Hemdan, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9838508/)）。该方法首先通过二维离散小波融合（2D-DWT Wavelet Fusion）将两张医学灰度图像（手部 X 光影像与医疗诊断报告）合并为单张高容量融合水印，接着采用二维 Arnold 猫脸变换进行像素置乱加密，最后利用双层奇异值分解（SVD）将加密水印微扰嵌入宿主音频矩阵的奇异值中。
 
-在此基础上，针对真实远程医疗与社交语音传输（如**真实 FFmpeg `libmp3lame` MP3 有损压缩**及**音频时域裁剪/丢包**）导致的奇异值能量收缩偏置与帧同步偏移问题，本项目提出了**轻量双锚点互相关帧同步（512 点）+ 奇异值范数自适应增益补偿**改进方案：在保持无攻击听觉质量不变（$\text{SNR} = 22.41\text{ dB}$）的前提下，将 50% 突发裁剪（4.0s 后置零）下的融合水印恢复相关系数 $Cr_d$ 从原论文的 `0.1125` 提升至 **`0.8460`**（提升 7.5 倍），将真实 FFmpeg 32 kbps MP3 压缩下的 $Cr_d$ 从 `0.8297` 提升至 **`0.9980`**（16 kbps 下从 `0.8914` 提升至 **`0.9810`**）。
+在此基础上，针对真实远程医疗与社交语音传输（如**真实 FFmpeg `libmp3lame` MP3 有损压缩**及**音频时域裁剪/丢包**）导致的奇异值能量收缩偏置与帧同步偏移问题，本项目提出了**轻量双锚点互相关帧同步（512 点）+ 奇异值范数自适应增益补偿**改进方案：在保持无攻击听觉质量不变（$\text{SNR} = 22.41\text{ dB}$）的前提下，将 50% 突发裁剪（4.0s 后置零）下的融合水印恢复相关系数 $Cr_d$ 从原论文的 `0.1125` 提升至 **`0.8460`**（提升 7.5 倍），将真实 FFmpeg 32 kbps MP3 压缩下的 $Cr_d$ 从 `0.8297` 提升至 **`0.9980`**（在线实测 `0.8294` $\to$ **`0.9978`**；16 kbps 下从 `0.8914` 提升至 **`0.9810`**）。
 
 ## 2. 论文与代码来源
 
 - **论文名称、作者、年份与论文链接**：
-  Samah Alshathri, Ezz El-Din Hemdan (2023). *An efficient audio watermarking scheme with scrambled medical images for secure medical internet of things systems*. Multimedia Tools and Applications, 82(13): 20177–20195. DOI: [10.1007/s11042-023-14357-6](https://doi.org/10.1007/s11042-023-14357-6) | PubMed Central 全文：[PMC9838508](https://pmc.ncbi.nlm.nih.gov/articles/PMC9838508/)
+  Samah Alshathri, Ezz El-Din Hemdan (2023). *An efficient audio watermarking scheme with scrambled medical images for secure medical internet of things systems*. Multimedia Tools and Applications, 82(13): 20177–20195. DOI: [10.1007/s11042-023-14357-6](https://www.google.com/search?q=https%3A%2F%2Fdoi.org%2F10.1007%2Fs11042-023-14357-6) | PubMed Central 全文：[PMC9838508](https://pmc.ncbi.nlm.nih.gov/articles/PMC9838508/)
 - **使用的 baseline/开源项目及版本或提交链接**：
   本选题属于**非开源论文复现项目**（原论文使用 MATLAB 进行仿真且未公开源码）。本项目基于论文第 3 节与第 5 节的公式 (1)–(12) 使用 Python（`NumPy` + `SciPy`）从零完整实现了全套算法、攻击套件与评测基准。**本算法为纯数学矩阵与信号处理方案，无外部神经网络权重文件依赖。**
 - **本组算法代码位置或源码仓库及版本链接**：
@@ -35,7 +35,7 @@
 | **双层 SVD 音频水印嵌入提取与五大客观指标库** | 已完成 | `algorithms/group_XX_audio_watermark/core/svd_watermark.py`、`core/metrics.py`（验证脚本：`experiments/stage2_verify.py`） |
 | **论文三大攻击与 Table 1~5、Fig. 10~17 完整复现** | 已完成 | `algorithms/group_XX_audio_watermark/core/attacks.py`、`experiments/reproduce_paper.py` |
 | **加分项：真实 FFmpeg MP3 压缩/裁剪失效分析与改进** | 已完成 | `algorithms/group_XX_audio_watermark/core/improved_watermark.py`、`experiments/bonus_experiments.py` |
-| **统一前端多线程 HTTP 服务接入与华为云 Docker 部署** | 已完成 | `algorithms/group_XX_audio_watermark/server.py`、`public/methods/group_XX_audio_watermark.json`、`Dockerfile` |
+| **统一前端多线程 HTTP 服务接入与华为云公网部署** | 已完成 | `algorithms/group_XX_audio_watermark/server.py`、`public/methods/group_XX_audio_watermark.json`、`Dockerfile` |
 
 ## 4. 输入、输出与参数
 
@@ -58,28 +58,29 @@
 | `attack_param` | `number` | 默认 `15.0`（范围 `-25.0` ~ `128.0`） | AWGN 下代表信噪比 dB；小波压缩下代表阈值 $T \in [0, 0.9]$；真实 MP3 压缩下代表码率 kbps |
 | `mode` | `select` | 默认 `"paper_original"`（可选 `"paper_original"`, `"improved_robust"`） | 切换“论文原版算法”与“改进算法（轻量双锚点帧同步 + 奇异值范数自适应增益补偿）” |
 
-### 4.3 输出结果 (`outputs` & `metrics`)
+### 4.3 输出结果 (`artifacts` & `message`)
 
-| 输出字段 | 文件类型 | 含义说明 |
+严格遵循 `docs/算法接入规范.md`，每次 `POST /process` 返回摘要 `message`（含核心指标数值）及 6 项通过 `GET /files/<run_id>/<filename>` 提供的标准 `artifacts` 结果文件：
+
+| 结果文件 (`filename`) | 类型 (`kind`) | 含义说明 |
 | :--- | :--- | :--- |
-| `watermarked_audio` | `WAV` 音频 | 嵌入双医学图像后的加密含水印音频（若开启攻击则为经过攻击后的待提取音频） |
-| `fused_and_scrambled_preview` | `PNG` 图像 | 小波融合水印图、Arnold 置乱加密图与提取融合图的三联对比图（对应论文 Fig. 6 / Fig. 8） |
-| `extracted_watermark_1` | `PNG` 图像 | 接收端经反融合恢复出的医学影像水印 1（手部 X 光片 $W_1^*$） |
-| `extracted_watermark_2` | `PNG` 图像 | 接收端经反融合恢复出的医疗报告水印 2（诊断报告单 $W_2^*$） |
-| `audio_waveform_spectrogram` | `PNG` 图像 | 宿主音频与处理后音频的时域波形及功率谱密度对比图（对应论文 Fig. 7 / Fig. 11 / Fig. 13 / Fig. 15） |
-
-同时在前端面板返回 7 项核心定量评价指标：`SNR (dB)`、`SNRseg (dB)`、`LLR`、`SD (dB)`、`Crd`、`Cr1`、`Cr2`。
+| `watermarked_audio.wav` | `audio` | 嵌入双医学图像后的加密含水印音频（若开启攻击则为经过攻击后的待提取音频） |
+| `fused_and_scrambled_preview.png` | `image` | 小波融合水印图、Arnold 置乱加密图与提取融合图的三联对比图（对应论文 Fig. 6 / Fig. 8） |
+| `extracted_watermark_1.png` | `image` | 接收端经反融合恢复出的医学影像水印 1（手部 X 光片 $W_1^*$） |
+| `extracted_watermark_2.png` | `image` | 接收端经反融合恢复出的医疗报告水印 2（诊断报告单 $W_2^*$） |
+| `audio_waveform_spectrogram.png` | `image` | 宿主音频与处理后音频的时域波形及功率谱密度对比图（对应论文 Fig. 7 / Fig. 11 / Fig. 13 / Fig. 15） |
+| `metrics_report.json` | `json` | 完整定量评估指标与本次运行参数记录（含 `SNR`、`SNRseg`、`LLR`、`SD`、`Cre`、`Crd`、`Cr1`、`Cr2`） |
 
 ## 5. 环境与安装
 
-- **已验证的操作系统与环境**：Ubuntu 22.04 LTS / macOS / Windows 11，Python 3.10–3.14（零废弃 `cgi` 依赖，原生 `email.parser` + `ThreadingHTTPServer`），Node.js 22 LTS，可选安装 `ffmpeg`（用于真实 MP3/Opus 压缩测试，未安装时自动回退至内置 DSP 模拟）。
+- **已验证的操作系统与环境**：Ubuntu 22.04 LTS / macOS / Windows 11，Python 3.10–3.14（零废弃 `cgi` 依赖，原生 `email.parser` + `ThreadingHTTPServer`），Node.js 22 LTS，推荐安装 `ffmpeg`（用于真实 MP3/Opus 压缩测试，华为云环境已预装；未安装时自动回退至内置 DSP 模拟）。
 - **硬件要求**：纯数学矩阵与信号处理算法，**无需 GPU**，普通 CPU 单次推理耗时 `< 0.5 秒`，全套论文实验复现耗时 `< 7 秒`。
 - **依赖文件位置**：`algorithms/group_XX_audio_watermark/requirements.txt`（仅需 `numpy`、`scipy`、`Pillow`、`matplotlib`）。
 
 按顺序执行以下命令完成安装：
 
 ```bash
-# 1. 安装 Python 算法后端依赖
+# 1. 安装 Python 算法后端依赖（若仅体验已上线的华为云接口可跳过此步）
 pip install -r algorithms/group_XX_audio_watermark/requirements.txt
 
 # 2. 安装前端平台依赖
@@ -98,7 +99,7 @@ python3 algorithms/group_XX_audio_watermark/server.py --self-test
 python3 algorithms/group_XX_audio_watermark/server.py
 ```
 
-若部署在华为云 ECS 上，直接使用已预装 `ffmpeg` 的 Docker 镜像一键启动：
+若部署在华为云 ECS 上，可使用已预装 `ffmpeg` 的 Docker 镜像一键启动：
 
 ```bash
 cd algorithms/group_XX_audio_watermark
@@ -112,11 +113,11 @@ docker run -d --name n050-server --restart always -p 8000:8000 n050-audio-waterm
 npm run dev
 ```
 
-打开浏览器访问前端地址，进入 `#/methods/group_XX_audio_watermark`：
+打开浏览器访问前端地址，进入 `#/methods/chenchurong_n050_audio_watermark`：
 1. 可直接点击内置的 **“样例 1：无攻击标准复现”** 查看预生成的输入输出效果。
-2. 也可手动上传 `public/samples/group_XX_audio_watermark/` 下的 `handel.wav`、`watermark1_xray.png`、`watermark2_report.png`，保持默认参数（`alpha=0.01`, `arnold_iter=49`）点击 **“开始处理”**，约 `0.3 秒` 后即可在线试听含水印音频、预览提取恢复的两张医学图像并查看 7 项评估指标。
+2. 也可点击 **“用样例试一试”**（或手动上传自定义 WAV 音频与任意 PNG/JPEG 图片），保持默认参数（`alpha=0.01`, `arnold_iter=49`）点击 **“开始处理”**，前端将直接调用华为云公网服务，约 `0.3 秒` 后即可在线试听含水印音频、预览 4 张结果图像并下载 `metrics_report.json`。
 
-- **算法配置文件位置**：[`public/methods/group_XX_audio_watermark.json`](public/methods/group_XX_audio_watermark.json)
+- **算法配置文件位置**：[public/methods/group\_XX\_audio\_watermark.json](https://www.google.com/search?q=public%2Fmethods%2Fgroup_XX_audio_watermark.json)
 - **离线一键复现全部论文图表与加分项实验命令**（全部脚本均采用相对路径，任意工作目录可直接运行）：
 
 ```bash
@@ -130,27 +131,27 @@ python3 algorithms/group_XX_audio_watermark/experiments/bonus_experiments.py
 
 | 样例场景 | 输入素材路径 | 输出素材路径 | 核心复现参数 | 实测指标与观察重点 |
 | :--- | :--- | :--- | :--- | :--- |
-| **无攻击标准复现 (Table 1)** | [`handel.wav`](public/samples/group_XX_audio_watermark/handel.wav)<br>[`watermark1_xray.png`](public/samples/group_XX_audio_watermark/watermark1_xray.png)<br>[`watermark2_report.png`](public/samples/group_XX_audio_watermark/watermark2_report.png) | [`watermarked_handel.wav`](public/samples/group_XX_audio_watermark/watermarked_handel.wav)<br>[`extracted_watermark1.png`](public/samples/group_XX_audio_watermark/extracted_watermark1.png)<br>[`extracted_watermark2.png`](public/samples/group_XX_audio_watermark/extracted_watermark2.png) | `alpha=0.01`, `K=49`, `wavelet=haar`, `attack=none` | **$\text{SNR}=22.41\text{ dB}$**（以论文基准标定量纲后固定参数），$\text{LLR}=0.0020$，$Cr_d=Cr_1=Cr_2=1.0000$ |
-| **标准 AWGN 15 dB 攻击 (Table 1)** | 同上 | [`fig10_reproduced.png`](algorithms/group_XX_audio_watermark/results/stage3_figures/fig10_reproduced.png) | `attack=awgn`, `attack_param=15.0` | $\text{SNR}=14.00\text{ dB}$，$Cr_d=0.8707$，$Cr_1=0.9849$，$Cr_2=0.9298$ |
-| **50% 突发裁剪对比 (4.0s 后置零)** | 同上 | [`stage4_bonus_realworld_improvement.png`](algorithms/group_XX_audio_watermark/results/stage4_bonus/stage4_bonus_realworld_improvement.png) | `attack=cropping`, `mode=paper_original` vs `improved_robust` | 原方法因奇异值收缩偏置 $Cr_d$ 跌至 `0.1125`；**改进算法恢复至 $Cr_d=0.8460, Cr_1=0.9895, Cr_2=0.9403$** |
-| **真实 FFmpeg MP3 32/16 kbps 对比** | 同上 | [`stage4_bonus_realworld_improvement.png`](algorithms/group_XX_audio_watermark/results/stage4_bonus/stage4_bonus_realworld_improvement.png) | `attack=mp3_real`, `attack_param=32` / `16` | 32 kbps：原方法 $Cr_d=0.8297 \to$ **改进 $0.9980$**；16 kbps：原方法 $Cr_d=0.8914 \to$ **改进 $0.9810$** |
+| **无攻击标准复现 (Table 1)** | [handel.wav](https://www.google.com/search?q=public%2Fsamples%2Fgroup_XX_audio_watermark%2Fhandel.wav)<br>[watermark1\_xray.png](https://www.google.com/search?q=public%2Fsamples%2Fgroup_XX_audio_watermark%2Fwatermark1_xray.png)<br>[watermark2\_report.png](https://www.google.com/search?q=public%2Fsamples%2Fgroup_XX_audio_watermark%2Fwatermark2_report.png) | [watermarked\_handel.wav](https://www.google.com/search?q=public%2Fsamples%2Fgroup_XX_audio_watermark%2Fwatermarked_handel.wav)<br>[extracted\_watermark1.png](https://www.google.com/search?q=public%2Fsamples%2Fgroup_XX_audio_watermark%2Fextracted_watermark1.png)<br>[extracted\_watermark2.png](https://www.google.com/search?q=public%2Fsamples%2Fgroup_XX_audio_watermark%2Fextracted_watermark2.png) | `alpha=0.01`, `K=49`, `wavelet=haar`, `attack=none` | **$\text{SNR}=22.41\text{ dB}$**（以论文基准标定量纲后固定参数），$\text{LLR}=0.0020$，$Cr_d=Cr_1=Cr_2=1.0000$ |
+| **标准 AWGN 15 dB 攻击 (Table 1)** | 同上 | [fig10\_reproduced.png](https://www.google.com/search?q=algorithms%2Fgroup_XX_audio_watermark%2Fresults%2Fstage3_figures%2Ffig10_reproduced.png) | `attack=awgn`, `attack_param=15.0` | $\text{SNR}=14.00\text{ dB}$，$Cr_d=0.8707$，$Cr_1=0.9849$，$Cr_2=0.9298$ |
+| **50% 突发裁剪对比 (4.0s 后置零)** | 同上 | [stage4\_bonus\_realworld\_improvement.png](https://www.google.com/search?q=algorithms%2Fgroup_XX_audio_watermark%2Fresults%2Fstage4_bonus%2Fstage4_bonus_realworld_improvement.png) | `attack=cropping`, `mode=paper_original` vs `improved_robust` | 原方法因奇异值收缩偏置 $Cr_d$ 跌至 `0.1125`；**改进算法恢复至 $Cr_d=0.8460, Cr_1=0.9895, Cr_2=0.9403$** |
+| **真实 FFmpeg MP3 32/16 kbps 对比** | 同上 | [stage4\_bonus\_realworld\_improvement.png](https://www.google.com/search?q=algorithms%2Fgroup_XX_audio_watermark%2Fresults%2Fstage4_bonus%2Fstage4_bonus_realworld_improvement.png) | `attack=mp3_real`, `attack_param=32` / `16` | 32 kbps：原方法 $Cr_d=0.8294 \to$ **改进 $0.9978$**（离线扫频 `0.8297` $\to$ `0.9980`）；16 kbps：`0.8914` $\to$ **`0.9810`** |
 
 ## 8. 验证与已知限制（严谨性说明）
 
 - **实际执行过的测试与结果**：
-  已完成 Stage 1 ~ Stage 5 全流程自动化验证（详见 `algorithms/group_XX_audio_watermark/logs/` 下全部日志文件），论文 Table 1~5 与 Fig. 5~17 全部完成定量与可视化复现，`server.py --self-test`（含标准库 multipart 解析与真实 FFmpeg 32 kbps MP3 闭环）100% 通过。
+  已完成 Stage 1 ~ Stage 5 全流程自动化验证（详见 `algorithms/group_XX_audio_watermark/logs/` 下全部日志文件），论文 Table 1~5 与 Fig. 5~17 全部完成定量与可视化复现，`server.py --self-test` 100% 通过；并在官方前端页面上连接华为云公网服务完成了全部 5 种攻击模式（无攻击、AWGN 15 dB、50% 裁剪原版/改进对比、真实 FFmpeg 32 kbps MP3 原版/改进对比、小波压缩 + `db2` 小波基）及自定义外部图片上传的端到端实测。
 - **原论文方法固有局限与复现说明**：
   1. **半盲/非盲密钥与反融合依赖**：原论文 SVD 提取过程属于半盲架构，接收端需要发送端提供正交矩阵 $U_w, V_w^T$ 与原始奇异值对角阵 $S$；同时，由于等权小波线性融合 $F = 0.5W_1 + 0.5W_2$ 在数学上是欠定方程，接收端反融合（Anti-wavelet fusion）还原单张医学图像时依赖于发送端保留的子带参考信息。这一高密钥开销是原论文方案在真实医疗物联网大规模部署中的核心瓶颈，后续研究可考虑采用频带正交分离或盲水印架构加以替代。
   2. **水印幅值量纲标定说明**：由于原论文未公开源码与水印像素归一化预处理细节，本项目在无攻击条件下以论文 Table 1 的 $\text{SNR} \approx 22.41\text{ dB}$ 标定水印嵌入幅值量纲，随后在**固定该量纲参数不变**的前提下完成了所有攻击扫描与对比实验。
   3. **前端接口同步封装说明**：为满足课程统一前端平台单次 `POST /process` 的同步评测契约，`server.py` 将嵌入、可选攻击与提取串接在同一次 HTTP 请求中返回可视化对比；底层算法模块 `core/svd_watermark.py` 与 `core/improved_watermark.py` 中的嵌入（`embed_*`）和提取（`extract_*`）函数在代码架构上完全解耦。
 - **耗时与资源需求**：
-  单次 HTTP 请求处理耗时约 `0.25 ~ 0.50 秒`（纯 CPU），内存占用 `< 150 MB`；服务端所有输出直接编码为标准 Data URL 返回，不残留任何临时磁盘文件。
+  单次 HTTP 请求处理耗时约 `0.25 ~ 0.50 秒`（纯 CPU），内存占用 `< 150 MB`；服务端严格按 `docs/算法接入规范.md` 通过 `GET /files/<run_id>/<filename>` 提供 6 项跨域结果文件（内存中采用 LRU 缓存保留最近 15 次运行结果，自动淘汰过期条目，不残留任何临时磁盘文件）。
 
 ## 9. 附加文档
 
-- [项目总体开发规范与实时进度看板 (PROJECT_PLAN.md)](docs/PROJECT_PLAN.md)
-- [Stage 1 图像小波融合与 Arnold 置乱验证日志](algorithms/group_XX_audio_watermark/logs/stage1_verification.log)
-- [Stage 2 SVD 音频水印与五大指标验证日志](algorithms/group_XX_audio_watermark/logs/stage2_verification.log)
-- [Stage 3 论文 Table 1~5 与 Fig. 10~17 完整复现日志](algorithms/group_XX_audio_watermark/logs/stage3_verification.log)
-- [Stage 4 加分项真实 FFmpeg MP3 与裁剪改进验证日志](algorithms/group_XX_audio_watermark/logs/stage4_bonus_verification.log)
-- [Stage 5 多线程 HTTP 接口契约自检日志](algorithms/group_XX_audio_watermark/logs/stage5_server_verification.log)
+- [项目总体开发规范与实时进度看板 (PROJECT\_PLAN.md)](https://www.google.com/search?q=docs%2FPROJECT_PLAN.md)
+- [Stage 1 图像小波融合与 Arnold 置乱验证日志](https://www.google.com/search?q=algorithms%2Fgroup_XX_audio_watermark%2Flogs%2Fstage1_verification.log)
+- [Stage 2 SVD 音频水印与五大指标验证日志](https://www.google.com/search?q=algorithms%2Fgroup_XX_audio_watermark%2Flogs%2Fstage2_verification.log)
+- [Stage 3 论文 Table 1\~5 与 Fig. 10\~17 完整复现日志](https://www.google.com/search?q=algorithms%2Fgroup_XX_audio_watermark%2Flogs%2Fstage3_verification.log)
+- [Stage 4 加分项真实 FFmpeg MP3 与裁剪改进验证日志](https://www.google.com/search?q=algorithms%2Fgroup_XX_audio_watermark%2Flogs%2Fstage4_bonus_verification.log)
+- [Stage 5 多线程 HTTP 接口契约自检日志](https://www.google.com/search?q=algorithms%2Fgroup_XX_audio_watermark%2Flogs%2Fstage5_server_verification.log)
